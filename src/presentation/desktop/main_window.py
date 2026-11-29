@@ -1,4 +1,4 @@
-from PySide6.QtCore import Qt, QSize
+from PySide6.QtCore import Qt, QSize, QPoint
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -28,6 +28,7 @@ class MainWindow(QMainWindow):
         self.config = load_config()
         self.setStyleSheet(APP_STYLESHEET)
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.Window)
+        self._drag_pos = QPoint()
 
         self._init_ui()
         self.showMaximized()
@@ -38,9 +39,9 @@ class MainWindow(QMainWindow):
         root.setSpacing(0)
 
         # 1. Верхняя панель (Title Bar)
-        title_bar = QWidget(objectName='TitleBar')
-        title_bar.setFixedHeight(42)
-        tb_layout = QHBoxLayout(title_bar)
+        self.title_bar = QWidget(objectName='TitleBar')
+        self.title_bar.setFixedHeight(42)
+        tb_layout = QHBoxLayout(self.title_bar)
         tb_layout.setContentsMargins(24, 0, 14, 0)
 
         tb_layout.addWidget(QLabel('CyberGuard', objectName='TitleBarBrand'))
@@ -62,7 +63,7 @@ class MainWindow(QMainWindow):
         close_btn.clicked.connect(self.close)
         tb_layout.addWidget(close_btn)
 
-        root.addWidget(title_bar)
+        root.addWidget(self.title_bar)
 
         # 2. Основная рабочая область
         body = QHBoxLayout()
@@ -80,9 +81,7 @@ class MainWindow(QMainWindow):
         s_layout.setSpacing(6)
 
         sb_title = QLabel('CyberGuard', objectName='SidebarTitle')
-        sb_desc = QLabel('AI DEFENSE SYSTEM', objectName='SidebarSubtitle')
         s_layout.addWidget(sb_title)
-        s_layout.addWidget(sb_desc)
         s_layout.addSpacing(18)
 
         self.nav_btns = []
@@ -145,9 +144,35 @@ class MainWindow(QMainWindow):
 
         self.page_dash.refresh()
 
+    # Логика перетаскивания окна мышкой за верхнюю шапку
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton and event.position().y() <= 45:
+            # Если окно развернуто на весь экран и пользователь тянет его, сначала сворачиваем к обычному размеру
+            if self.isMaximized():
+                self.showNormal()
+                self.resize(1200, 780)
+                self._drag_pos = QPoint(600, 20)
+            else:
+                self._drag_pos = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
+            event.accept()
+
+    def mouseMoveEvent(self, event):
+        if event.buttons() == Qt.LeftButton and not self._drag_pos.isNull():
+            self.move(event.globalPosition().toPoint() - self._drag_pos)
+            event.accept()
+
+    def mouseReleaseEvent(self, event):
+        self._drag_pos = QPoint()
+
+    def mouseDoubleClickEvent(self, event):
+        # Двойной клик по шапке разворачивает/сворачивает окно как в Windows
+        if event.button() == Qt.LeftButton and event.position().y() <= 45:
+            self._toggle_maximize()
+
     def _toggle_maximize(self):
         if self.isMaximized():
             self.showNormal()
+            self.resize(1200, 780)
         else:
             self.showMaximized()
 

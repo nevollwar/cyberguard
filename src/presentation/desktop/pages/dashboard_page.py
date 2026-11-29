@@ -23,7 +23,6 @@ class DashboardPage(QWidget):
     def __init__(self):
         super().__init__()
 
-        # Делаем страницу прокручиваемой, чтобы на любых экранах всё выглядело свободно
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.NoFrame)

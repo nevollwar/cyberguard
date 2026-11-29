@@ -15,7 +15,7 @@ def main():
 
     app = QApplication(sys.argv)
 
-    # ПРИНУДИТЕЛЬНО ВКЛЮЧАЕМ СВЕТЛУЮ ТЕМУ (игнорируем темную тему Windows)
+    # Принудительно включаем светлую тему
     app.setStyle('Fusion')
     palette = QPalette()
     palette.setColor(QPalette.Window, QColor('#F4F6F9'))

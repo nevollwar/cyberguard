@@ -2,7 +2,7 @@ from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtCore import QByteArray, QSize
 
-# Минималистичные векторные SVG-иконки в стиле Feather / Lucide
+# Минималистичные векторные SVG-иконки
 SVG_ICONS = {
     'dashboard': '''<svg viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="7" height="9" rx="1"/>

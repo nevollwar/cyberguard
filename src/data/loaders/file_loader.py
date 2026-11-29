@@ -26,8 +26,6 @@ def load_joblib_model(model_path: Path):
     Запрещает загрузку произвольных файлов с диска.
     """
     resolved_path = model_path.resolve()
-    # Папка models лежит в корне проекта (на 3 уровня выше от файла loaders/ -> parent.parent.parent.parent)
-    # Или через config.py, но для надежности берем от файла на 4 уровня вверх или через AppConfig
     from src.core.config import load_config
     config = load_config()
     project_models_dir = config.models_dir.resolve()

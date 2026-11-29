@@ -123,7 +123,7 @@ async def cb_set_model(query: CallbackQuery):
         await query.answer(f'Ошибка: {exc}', show_alert=True)
 
 
-# --- Пошаговая классификация по кнопке и команде /predict ---
+# Пошаговая классификация по кнопке и команде /predict
 
 
 @dp.message(F.text == '⚡ Классификация (kdd_test.csv)')

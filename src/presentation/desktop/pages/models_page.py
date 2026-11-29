@@ -37,12 +37,12 @@ class ModelsPage(QWidget):
         header_box.addWidget(desc_lbl)
         layout.addLayout(header_box)
 
-        # Список моделей (в белой Bento-рамке)
+        # Список моделей
         self.models_list = QListWidget()
         self.models_list.itemSelectionChanged.connect(self._on_selection_changed)
         layout.addWidget(self.models_list)
 
-        # Bento-карточка с деталями и кнопкой переключения
+        # Карточка с деталями и кнопкой переключения
         card = QFrame()
         card.setProperty('class', 'BentoCard')
         card_layout = QVBoxLayout(card)

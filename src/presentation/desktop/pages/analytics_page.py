@@ -154,7 +154,7 @@ class AnalyticsPage(QWidget):
                     for c, val in enumerate(row):
                         self.olap_table.setItem(r, c, QTableWidgetItem(str(val)))
 
-            # 4. Отображение графиков (подгоняем под ширину окна)
+            # 4. Отображение графиков
             p1 = self.config.project_root / 'data' / 'processed' / 'correlation_heatmap.png'
             p2 = self.config.project_root / 'data' / 'processed' / 'olap_attacks_share.png'
             p3 = self.config.project_root / 'data' / 'processed' / 'eda_overview.png'

@@ -235,7 +235,7 @@ class ClassificationPage(QWidget):
         check_btn.clicked.connect(self._check_single)
         layout.addWidget(check_btn)
 
-        # Bento-карточка вердикта
+        # Карточка вердикта
         card = QFrame()
         card.setProperty('class', 'BentoCard')
         c_layout = QVBoxLayout(card)

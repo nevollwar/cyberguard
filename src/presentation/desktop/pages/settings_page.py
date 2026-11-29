@@ -22,7 +22,7 @@ class SettingsPage(QWidget):
         header_box.addWidget(desc_lbl)
         layout.addLayout(header_box)
 
-        # Белая Bento-карточка
+        # Белая карточка
         card = QFrame()
         card.setProperty('class', 'BentoCard')
         c_layout = QVBoxLayout(card)

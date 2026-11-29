@@ -29,7 +29,7 @@ async def close_async_client() -> None:
 async def _request_with_retry(
     method: str,
     endpoint: str,
-    json: dict | None = None,  # <- принимаем именно как json
+    json: dict | None = None,
     max_retries: int = 3,
     idempotent: bool = False,
 ) -> Any:

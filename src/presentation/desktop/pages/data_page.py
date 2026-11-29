@@ -35,7 +35,7 @@ class DataPage(QWidget):
         header_box.addWidget(desc_lbl)
         layout.addLayout(header_box)
 
-        # Bento-панель управления выборкой
+        # Панель управления выборкой
         ctrl_card = QFrame()
         ctrl_card.setProperty('class', 'BentoCard')
         c_layout = QHBoxLayout(ctrl_card)
@@ -61,7 +61,7 @@ class DataPage(QWidget):
         c_layout.addStretch()
         layout.addWidget(ctrl_card)
 
-        # Bento-карточка статуса
+        # Карточка статуса
         self.status_card = QFrame()
         self.status_card.setProperty('class', 'BentoCard')
         s_layout = QHBoxLayout(self.status_card)

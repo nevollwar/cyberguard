@@ -32,7 +32,7 @@ class HistoryPage(QWidget):
         header_box.addWidget(desc_lbl)
         layout.addLayout(header_box)
 
-        # Bento-панель поиска
+        # Панель поиска
         ctrl_card = QFrame()
         ctrl_card.setProperty('class', 'BentoCard')
         c_layout = QHBoxLayout(ctrl_card)

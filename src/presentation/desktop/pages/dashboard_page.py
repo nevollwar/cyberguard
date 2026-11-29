@@ -45,11 +45,10 @@ class DashboardPage(QWidget):
         header_box.addWidget(desc_lbl)
         layout.addLayout(header_box)
 
-        # 2. Bento Grid показателей (KPI)
         kpi_grid = QGridLayout()
         kpi_grid.setSpacing(16)
 
-        # Карточка 1: Активная модель (Акцентная темная Bento-карточка)
+        # Карточка 1: Активная модель
         self.card_model = QFrame()
         self.card_model.setProperty('class', 'BentoCardDark')
         cm_layout = QVBoxLayout(self.card_model)

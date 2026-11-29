@@ -13,8 +13,6 @@ def validate_input_dataframe(df: pd.DataFrame) -> None:
 
     df_columns_cleaned = [str(col).strip() for col in df.columns]
 
-    # Если в файле присутствует целевой столбец labels, это допустимо (по ТЗ мы его просто не используем),
-    # но проверим, что хотя бы основные обязательные признаки на месте.
     missing_features = [
         feat for feat in expected_features
         if feat not in df_columns_cleaned and feat != target_col

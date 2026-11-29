@@ -15,6 +15,7 @@ from src.presentation.desktop.pages.analytics_page import AnalyticsPage
 from src.presentation.desktop.pages.classification_page import ClassificationPage
 from src.presentation.desktop.pages.dashboard_page import DashboardPage
 from src.presentation.desktop.pages.data_page import DataPage
+from src.presentation.desktop.pages.help_page import HelpPage
 from src.presentation.desktop.pages.history_page import HistoryPage
 from src.presentation.desktop.pages.models_page import ModelsPage
 from src.presentation.desktop.pages.settings_page import SettingsPage
@@ -79,7 +80,7 @@ class MainWindow(QMainWindow):
         s_layout.setSpacing(6)
 
         sb_title = QLabel('CyberGuard', objectName='SidebarTitle')
-        sb_desc = QLabel('AI DEFENSE SYSTEM', objectName='SidebarDesc')
+        sb_desc = QLabel('AI DEFENSE SYSTEM', objectName='SidebarSubtitle')
         s_layout.addWidget(sb_title)
         s_layout.addWidget(sb_desc)
         s_layout.addSpacing(18)
@@ -93,6 +94,7 @@ class MainWindow(QMainWindow):
             ('analytics', 'Аналитика и OLAP', 4),
             ('history', 'Журнал аудита', 5),
             ('settings', 'Настройки', 6),
+            ('help', 'Справка', 7),
         ]
 
         for icon_key, title, idx in nav_items:
@@ -101,8 +103,8 @@ class MainWindow(QMainWindow):
             btn.setCheckable(True)
             btn.setIconSize(QSize(18, 18))
 
-            icon = get_icon(icon_key, color='#64748B', size=18)
-            btn.setIcon(icon)
+            color = '#FFFFFF' if idx == 0 else '#64748B'
+            btn.setIcon(get_icon(icon_key, color=color, size=18))
 
             if idx == 0:
                 btn.setChecked(True)
@@ -123,6 +125,7 @@ class MainWindow(QMainWindow):
         self.page_anal = AnalyticsPage()
         self.page_hist = HistoryPage()
         self.page_sett = SettingsPage()
+        self.page_help = HelpPage()
 
         self.stack.addWidget(self.page_dash)
         self.stack.addWidget(self.page_data)
@@ -131,6 +134,7 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self.page_anal)
         self.stack.addWidget(self.page_hist)
         self.stack.addWidget(self.page_sett)
+        self.stack.addWidget(self.page_help)
 
         body.addWidget(self.stack)
         root.addLayout(body)
